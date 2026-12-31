@@ -104,6 +104,101 @@ class AuthController
     }
 
     /**
+     * Hiển thị form đăng ký (GET /register).
+     */
+    public function showRegister(): void
+    {
+        Middleware::guest();
+
+        $this->render('auth/register', [
+            'errors' => [],
+            'fullName' => '',
+            'email' => '',
+            'csrfToken' => $this->csrfToken(),
+            'basePath' => Middleware::basePath(),
+        ]);
+    }
+
+    /**
+     * Xử lý đăng ký tài khoản mới (POST /register).
+     */
+    public function register(): void
+    {
+        Middleware::guest();
+
+        if (!$this->verifyCsrf($_POST['csrf_token'] ?? null)) {
+            http_response_code(403);
+            echo '403 Forbidden';
+            return;
+        }
+
+        $fullName = trim((string) ($_POST['full_name'] ?? ''));
+        $email = trim((string) ($_POST['email'] ?? ''));
+        $password = (string) ($_POST['password'] ?? '');
+        $confirmPassword = (string) ($_POST['confirm_password'] ?? '');
+        $errors = [];
+
+        if ($fullName === '') {
+            $errors[] = 'Please enter your full name.';
+        }
+
+        if ($email === '') {
+            $errors[] = 'Please enter your email address.';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = 'Please enter a valid email address.';
+        } elseif ($this->user->findByEmail($email) !== false) {
+            $errors[] = 'This email address is already registered.';
+        }
+
+        if ($password === '') {
+            $errors[] = 'Please enter a password.';
+        } elseif (strlen($password) < 8) {
+            $errors[] = 'Password must be at least 8 characters.';
+        }
+
+        if ($confirmPassword === '') {
+            $errors[] = 'Please confirm your password.';
+        } elseif ($password !== '' && !hash_equals($password, $confirmPassword)) {
+            $errors[] = 'Passwords do not match.';
+        }
+
+        if ($errors === []) {
+            $created = $this->user->create([
+                'full_name' => $fullName,
+                'email' => $email,
+                'password' => $password,
+                'phone' => '',
+                'address' => '',
+                'role' => 'user',
+                'status' => 1,
+            ]);
+
+            if ($created) {
+                $user = $this->user->findByEmail($email);
+                if ($user !== false) {
+                    session_regenerate_id(true);
+                    $_SESSION['user_id'] = (int) $user['user_id'];
+                    Middleware::redirect('/home');
+                }
+
+                Middleware::redirect('login');
+            }
+
+            $errors[] = 'Could not create account. Please try again.';
+        }
+
+        http_response_code(422);
+
+        $this->render('auth/register', [
+            'errors' => $errors,
+            'fullName' => $fullName,
+            'email' => $email,
+            'csrfToken' => $this->csrfToken(),
+            'basePath' => Middleware::basePath(),
+        ]);
+    }
+
+    /**
      * Hiển thị form đổi mật khẩu của người dùng hiện tại (GET /change-password).
      */
     public function showChangePassword(): void
