@@ -1,5 +1,6 @@
 <?php
 /** @var array<int, string> $errors */
+/** @var ?string $success */
 /** @var string $email */
 /** @var string $csrfToken */
 /** @var string $basePath */
@@ -43,6 +44,12 @@
                     <h1>Log in</h1>
                     <p class="login-subtitle">Enter your account details to continue.</p>
                 </div>
+
+                <?php if (!empty($success)): ?>
+                    <div class="alert alert-success">
+                        <?= $e($success) ?>
+                    </div>
+                <?php endif; ?>
 
                 <?php if ($errors !== []): ?>
                     <div class="alert alert-error">
