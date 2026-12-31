@@ -26,9 +26,11 @@ $router->get('/', function (): void {
 });
 $router->get('/home', [AuthController::class, 'index']);//http://localhost:8000/home
 
-// Đăng nhập / đăng xuất
+// Đăng nhập / đăng ký / đăng xuất
 $router->get('/login', [AuthController::class, 'showLogin']);
 $router->post('/login', [AuthController::class, 'login']);
+$router->get('/register', [AuthController::class, 'showRegister']);
+$router->post('/register', [AuthController::class, 'register']);
 $router->post('/logout', [AuthController::class, 'logout']);
 
 // Đổi mật khẩu của người dùng hiện tại

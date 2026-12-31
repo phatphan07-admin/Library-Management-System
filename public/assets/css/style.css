@@ -202,3 +202,261 @@ a {
     border-radius: 999px;
 }
 
+/* Trang đăng nhập - LibraryHub */
+.login-page {
+    min-height: 100vh;
+    margin: 0;
+    background: #faf9f6;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    color: #1d2139;
+}
+
+.login-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: 40px 56px;
+    align-items: center;
+}
+
+.login-feature {
+    position: relative;
+    height: calc(100vh - 80px);
+    min-height: 620px;
+    max-height: 820px;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.login-feature-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.login-feature-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(21, 25, 40, 0) 0%,
+        rgba(21, 25, 40, 0.16) 44%,
+        rgba(21, 25, 40, 0.97) 100%
+    );
+}
+
+.login-feature-content {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    bottom: 48px;
+    color: #ffffff;
+}
+
+.login-eyebrow {
+    margin: 0 0 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #e6dfff;
+}
+
+.login-feature-title {
+    margin: 0 0 14px;
+    font-family: "Lora", Georgia, serif;
+    font-weight: 400;
+    font-size: 54px;
+    line-height: 61px;
+    letter-spacing: -1px;
+}
+
+.login-feature-desc {
+    margin: 0;
+    font-size: 16px;
+    line-height: 26px;
+    color: #f1eef5;
+}
+
+.login-panel-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.login-panel {
+    width: 100%;
+    max-width: 420px;
+}
+
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 52px;
+}
+
+.brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: #4736d1;
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-name {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 30px;
+    color: #1d2139;
+}
+
+.login-header h1 {
+    margin: 0 0 10px;
+    font-family: "Lora", Georgia, serif;
+    font-weight: 400;
+    font-size: 49px;
+    line-height: 59px;
+    letter-spacing: -1px;
+    color: #1d2139;
+}
+
+.login-subtitle {
+    margin: 0 0 28px;
+    font-size: 17px;
+    line-height: 26px;
+    color: #51586b;
+}
+
+.login-form .form-group {
+    margin-bottom: 20px;
+}
+
+.login-form .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    color: #1d2139;
+}
+
+.login-form .form-group input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1d2139;
+    background: #ffffff;
+    border: 1px solid #d5d1cb;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-form .form-group input::placeholder {
+    color: #51586b;
+}
+
+.login-form .form-group input:focus {
+    border-color: #4736d1;
+    box-shadow: 0 0 0 3px rgba(71, 54, 209, 0.15);
+}
+
+.btn-login {
+    width: 100%;
+    height: 54px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: #4736d1;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+    background: #3a2bb5;
+}
+
+.login-footer-note {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: #51586b;
+}
+
+.login-footer-note a {
+    color: #4131b9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-footer-note a:hover {
+    text-decoration: underline;
+}
+
+/* Điều chỉnh riêng cho trang đăng ký */
+.register-brand {
+    margin-bottom: 32px;
+}
+
+.register-header h1 {
+    margin-bottom: 8px;
+    font-size: 46px;
+    line-height: 56px;
+}
+
+.register-subtitle {
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.register-form .form-group {
+    margin-bottom: 14px;
+}
+
+.register-form .form-group label {
+    margin-bottom: 6px;
+}
+
+.register-form .form-group input {
+    height: 50px;
+}
+
+.form-hint {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: #51586b;
+}
+
+.register-form .btn-login {
+    margin-top: 10px;
+}
+
+.register-footer-note {
+    margin-top: 16px;
+}
+
+@media (max-width: 960px) {
+    .login-layout {
+        grid-template-columns: 1fr;
+        padding: 32px 24px;
+    }
+
+    .login-feature {
+        display: none;
+    }
+}
+
