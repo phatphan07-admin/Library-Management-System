@@ -43,8 +43,12 @@ class AuthController
     {
         Middleware::guest();
 
+        $success = $_SESSION['flash_success'] ?? null;
+        unset($_SESSION['flash_success']);
+
         $this->render('auth/login', [
             'errors' => [],
+            'success' => is_string($success) ? $success : null,
             'email' => '',
             'csrfToken' => $this->csrfToken(),
             'basePath' => Middleware::basePath(),
@@ -89,6 +93,7 @@ class AuthController
 
             $this->render('auth/login', [
                 'errors' => $errors,
+                'success' => null,
                 'email' => $email,
                 'csrfToken' => $this->csrfToken(),
                 'basePath' => Middleware::basePath(),
@@ -174,13 +179,7 @@ class AuthController
             ]);
 
             if ($created) {
-                $user = $this->user->findByEmail($email);
-                if ($user !== false) {
-                    session_regenerate_id(true);
-                    $_SESSION['user_id'] = (int) $user['user_id'];
-                    Middleware::redirect('/home');
-                }
-
+                $_SESSION['flash_success'] = 'Account created successfully. Please log in.';
                 Middleware::redirect('login');
             }
 
